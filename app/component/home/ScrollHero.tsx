@@ -103,10 +103,14 @@ export default function ScrollHero() {
       <header className="fixed inset-x-0 top-0 z-50">
         <div className="mx-auto flex max-w-[1320px] items-center justify-between px-6 py-5">
           <a href="#" className="flex items-center gap-2 text-xl tracking-tight text-white">
-            <svg width="30" height="30" viewBox="0 0 32 32" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-              <path d="M16 2v28M2 16h28M6 6l20 20M26 6 6 26" />
-            </svg>
-            VOLTRA
+            <img
+              src="/images/digital-wolf.png"
+              alt="Digital Wolf Logo"
+              width="100"
+              height="50"
+              className="object-contain"
+            />
+          
           </a>
           <nav className={`${MONO} ${DIM} hidden gap-10 md:flex`}>
             {["Work", "Services", "Studio", "Journal", "Contact"].map((l) => (

@@ -1,6 +1,7 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll, useTransform } from "framer-motion";
+import { useStepScroll } from "./useStepScroll";
 
 const MONO = "font-[family-name:var(--font-mono)] uppercase tracking-wide";
 const ic = (d: React.ReactNode) => (
@@ -24,7 +25,7 @@ const TEAM = [
 ];
 
 /* ───────── SCROLL FEEL ─────────
-   The section sticks to the screen and the page snaps from one team member to the next.
+   The section sticks to the screen and each scroll glides the page to the next team member.
    One scroll (wheel notch, trackpad swipe or finger swipe) = exactly one member, and it cannot skip over one.
    After the last member the next scroll lets your next section slide over this one, like before.
    SP   : vh of scrolling between two members (smaller = a lighter scroll is enough to change member).
@@ -45,43 +46,10 @@ export default function Team() {
   const recede = useTransform(p, [MEMBERS_END, 1], [1, 0.9]); // shrinks as the next section slides over it
   const dim = useTransform(p, [MEMBERS_END, 1], [0, 0.65]);
 
-  /* Snap points are switched on only while this section is on screen, so the rest of the page scrolls normally. */
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const root = document.documentElement;
-    let on = false;
-    const update = () => {
-      const y = window.scrollY;
-      const vh = window.innerHeight;
-      const top = el.getBoundingClientRect().top + y;
-      const endY = top + (RANGE / 100) * vh;
-      let next = on;
-      if (!on && y > top - 0.25 * vh && y < endY - 0.55 * vh) next = true; // reached the section (from above or below)
-      else if (on && (y < top - 0.3 * vh || y >= endY - 2)) next = false; // left the section
-      if (next !== on) {
-        on = next;
-        root.style.scrollSnapType = on ? "y mandatory" : "";
-      }
-    };
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
-    return () => {
-      window.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
-      root.style.scrollSnapType = "";
-    };
-  }, []);
+  useStepScroll(ref, N, SP, RANGE); // one scroll = one team member, forwards and backwards
 
   return (
     <section ref={ref} className="relative bg-[#07050d]" style={{ height: `${100 + RANGE}vh` }}>
-      {/* invisible snap points: one per member, plus one just above the section and one at the very end */}
-      <span aria-hidden className="pointer-events-none absolute left-0 h-px w-full [scroll-snap-align:start]" style={{ top: "-50vh" }} />
-      {TEAM.map((t, i) => (
-        <span key={t.name} aria-hidden className="pointer-events-none absolute left-0 h-px w-full [scroll-snap-align:start] [scroll-snap-stop:always]" style={{ top: `${i * SP}vh` }} />
-      ))}
-      <span aria-hidden className="pointer-events-none absolute left-0 h-px w-full [scroll-snap-align:start]" style={{ top: `${RANGE}vh` }} />
       <motion.div style={{ scale: recede, transformOrigin: "50% 30%" }} className="sticky top-0 flex h-screen flex-col items-center justify-center overflow-hidden pt-14">
         <div className="pointer-events-none absolute left-1/2 top-1/2 h-[60vh] w-[60vw] -translate-x-1/2 -translate-y-1/2 rounded-full bg-violet-700/25 blur-[130px]" />
 

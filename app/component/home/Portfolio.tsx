@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { animate, motion, useMotionValue, useMotionValueEvent, useScroll, useTransform } from "framer-motion";
+import { useStepScroll } from "./useStepScroll";
 
 /* ───────── ADD YOUR PROJECTS HERE ─────────
    One object per project = one notebook spread. Add as many as you like, the section gets longer automatically.
@@ -66,7 +67,7 @@ const TITLE_B = "best work";
 const INTRO = "Flip through the brands we have designed, built and grown. Every page is a real project with a real result.";
 const HINT = "Scroll once to turn the page";
 
-const STEP = 14; // vh of scrolling per page, about one mouse-wheel notch. Pages turn forward AND back each time you cross a step
+const SP = 24; // vh of page position between two pages. One scroll gesture glides the page from one step to the next: one scroll = one page turn, and it cannot skip one
 const TURN_SECONDS = 0.8; // how long one full page turn takes
 const TAIL = 100; // vh kept at the end while the footer slides over this section. Leave at 100 to match the footer's -mt-[100vh]
 
@@ -74,9 +75,9 @@ const TAIL = 100; // vh kept at the end while the footer slides over this sectio
   How the page turn works:
   The notebook stays pinned. A "leaf" (the right page) is hinged at the spine. Its front is the current right page
   and its back is the next left page, so rotating it 0 -> -180deg turns the page.
-  The turn is time-based, not scroll-linked: when your scroll reaches the next step, the whole page turns by itself
-  in about a second. Scroll again for the next page. Scrolling back turns it back.
-  On phones the notebook shows one page at a time.
+  The turn is time-based, not scroll-linked: each scroll gesture glides the page to the next step (one scroll = one
+  page, never skipping one), and each time that happens the page turns by itself in under a second.
+  Scrolling back turns it back. On phones the notebook shows one page at a time.
 */
 
 const TYPE = "font-[family-name:var(--font-mono)]";
@@ -174,8 +175,9 @@ export default function Portfolio() {
   const N = PROJECTS.length;
   const F = Math.max(1, mobile ? N * 2 - 1 : N - 1); // number of page turns
   const k = mobile ? 1.4 : 1;
-  const RANGE = (F + 1) * STEP + TAIL; // total pinned scroll in vh
-  const PAGES_END = ((F + 1) * STEP) / RANGE; // progress where the last page is done and the footer starts sliding over
+  const RANGE = F * SP + TAIL; // total pinned scroll in vh
+  const PAGES_END = (F * SP) / RANGE; // progress where the last page sits and the footer starts sliding over
+  useStepScroll(ref, F + 1, SP, RANGE); // one scroll = one page, forwards and backwards
 
   /* turn runs 0 → F by time. Each whole number = one page fully turned */
   const turn = useMotionValue(0);
@@ -201,7 +203,7 @@ export default function Portfolio() {
   /* scroll decides the target page; the turn itself is animated by time */
   const target = useRef(0);
   const anim = useRef<ReturnType<typeof animate> | null>(null);
-  const pageAt = (v: number) => Math.min(F, Math.max(0, Math.floor((v * RANGE) / STEP)));
+  const pageAt = (v: number) => Math.min(F, Math.max(0, Math.round((v * RANGE) / SP)));
   const goTo = (idx: number) => {
     if (idx === target.current) return;
     target.current = idx;
