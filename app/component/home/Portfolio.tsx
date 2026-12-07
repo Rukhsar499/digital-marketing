@@ -68,6 +68,7 @@ const HINT = "Scroll once to turn the page";
 
 const STEP = 14; // vh of scrolling per page, about one mouse-wheel notch. Pages turn forward AND back each time you cross a step
 const TURN_SECONDS = 0.8; // how long one full page turn takes
+const TAIL = 100; // vh kept at the end while the footer slides over this section. Leave at 100 to match the footer's -mt-[100vh]
 
 /*
   How the page turn works:
@@ -173,6 +174,8 @@ export default function Portfolio() {
   const N = PROJECTS.length;
   const F = Math.max(1, mobile ? N * 2 - 1 : N - 1); // number of page turns
   const k = mobile ? 1.4 : 1;
+  const RANGE = (F + 1) * STEP + TAIL; // total pinned scroll in vh
+  const PAGES_END = ((F + 1) * STEP) / RANGE; // progress where the last page is done and the footer starts sliding over
 
   /* turn runs 0 → F by time. Each whole number = one page fully turned */
   const turn = useMotionValue(0);
@@ -187,6 +190,8 @@ export default function Portfolio() {
   const shadeL = useTransform(t, (v) => 0.5 * v); // page being covered
   const leafOp = useTransform(t, [0.55, 1], [1, 0]); // phones: leaf fades as it leaves
   const prog = useTransform(turn, (v) => v / F);
+  const recede = useTransform(p, [PAGES_END, 1], [1, 0.9]); // shrinks as the footer slides over it
+  const dim = useTransform(p, [PAGES_END, 1], [0, 0.65]);
 
   const [i, setI] = useState(0); // which page is turning
   const [flipped, setFlipped] = useState(false);
@@ -196,7 +201,7 @@ export default function Portfolio() {
   /* scroll decides the target page; the turn itself is animated by time */
   const target = useRef(0);
   const anim = useRef<ReturnType<typeof animate> | null>(null);
-  const pageAt = (v: number) => Math.min(F, Math.max(0, Math.floor(v * (F + 1))));
+  const pageAt = (v: number) => Math.min(F, Math.max(0, Math.floor((v * RANGE) / STEP)));
   const goTo = (idx: number) => {
     if (idx === target.current) return;
     target.current = idx;
@@ -240,8 +245,8 @@ export default function Portfolio() {
   const overlay = (o: typeof shade) => <motion.div style={{ opacity: o }} className="pointer-events-none absolute inset-0 bg-black" />;
 
   return (
-    <section ref={ref} id="work" className="relative z-30 bg-[#07050d]" style={{ height: `${100 + (F + 1) * STEP}vh` }}>
-      <div className="sticky top-0 flex h-screen flex-col items-center justify-center gap-4 overflow-hidden px-[4vw]">
+    <section ref={ref} id="work" className="relative z-30 bg-[#07050d]" style={{ height: `${100 + RANGE}vh` }}>
+      <motion.div style={{ scale: recede, transformOrigin: "50% 30%" }} className="sticky top-0 flex h-screen flex-col items-center justify-center gap-4 overflow-hidden px-[4vw]">
         <div className="pointer-events-none absolute left-1/2 top-1/2 h-[60vh] w-[70vw] -translate-x-1/2 -translate-y-1/2 rounded-full bg-violet-700/25 blur-[140px]" />
 
         <motion.div
@@ -317,7 +322,8 @@ export default function Portfolio() {
           </div>
           <p className="text-[clamp(13px,1.1vw,16px)] text-violet-100/60">{HINT}</p>
         </div>
-      </div>
+        <motion.div style={{ opacity: dim }} className="pointer-events-none absolute inset-0 z-30 bg-black" />
+      </motion.div>
     </section>
   );
 }

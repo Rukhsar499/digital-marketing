@@ -8,6 +8,7 @@ import Team from "./component/home/Team";
 import Tour from "./component/home/Tour";
 import Clients from "./component/home/Clients";
 import Portfolio from "./component/home/Portfolio";
+import Footer from "./component/home/Footer";
 
 
 export default function Home() {
@@ -23,6 +24,7 @@ export default function Home() {
           <Tour />
           <Clients />
           <Portfolio />
+          <Footer />
         {/* next sections go here */}
       </main>
     </SmoothScroll>
