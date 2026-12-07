@@ -209,7 +209,11 @@ function GrainText({ text }: { text: string }) {
 export default function Footer() {
   const [email, setEmail] = useState("");
   const [sent, setSent] = useState(false);
+  const [currentYear, setCurrentYear] = useState("2026");
 
+useEffect(() => {
+  setCurrentYear(String(new Date().getFullYear()));
+}, []);
   const onSubmit = (e: FormEvent) => {
     e.preventDefault();
     if (!email) return;
@@ -258,7 +262,7 @@ export default function Footer() {
             </form>
 
             <p className={`${TYPE} mt-6 text-[11px] uppercase tracking-wide text-violet-200/50`}>
-              Designed &amp; built by {BRAND}. All rights reserved. &copy; {new Date().getFullYear()}
+             Designed &amp; built by {BRAND}. All rights reserved. &copy; {currentYear}
             </p>
           </div>
 
