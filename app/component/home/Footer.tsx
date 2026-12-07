@@ -212,7 +212,7 @@ export default function Footer() {
   const [currentYear, setCurrentYear] = useState("2026");
 
 useEffect(() => {
-  setCurrentYear(String(new Date().getFullYear()));
+  setCurrentYear(String({currentYear}));
 }, []);
   const onSubmit = (e: FormEvent) => {
     e.preventDefault();
