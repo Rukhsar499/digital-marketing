@@ -24,7 +24,7 @@ const PROJECTS: Project[] = [
     category: "Web design",
     year: "2024",
     text: "A rebrand and online ordering site for a roastery with six cafes. Warm type, fast checkout and a menu that is easy to update.",
-    images: ["/images/work/northwind-1.jpg", "/images/work/northwind-2.jpg"],
+    images: ["/images/5.jpeg", "/images/5.jpeg"],
     url: "#",
   },
   {
@@ -32,7 +32,7 @@ const PROJECTS: Project[] = [
     category: "Web design",
     year: "2024",
     text: "A website redesign and lead funnel for a freight company. Clear service pages and a quote form that actually gets filled in.",
-    images: ["/images/work/atlas-1.jpg", "/images/work/atlas-2.jpg"],
+    images: ["/images/4.jpeg", "/images/4.jpeg"],
     url: "#",
   },
   {
@@ -40,7 +40,7 @@ const PROJECTS: Project[] = [
     category: "E-commerce",
     year: "2023",
     text: "A store build and paid social launch for a new skincare line. Soft visuals, quick pages and campaigns tied to sales.",
-    images: ["/images/work/bloom-1.jpg", "/images/work/bloom-2.jpg"],
+    images: ["/images/1.jpeg", "/images/1.jpeg"],
     url: "#",
   },
   {
@@ -48,7 +48,7 @@ const PROJECTS: Project[] = [
     category: "Brand & UI",
     year: "2023",
     text: "A patient portal interface and brand system for a clinic group. Calm colours, large type and booking in three taps.",
-    images: ["/images/work/helix-1.jpg", "/images/work/helix-2.jpg"],
+    images: ["/images/2.jpeg", "/images/2.jpeg"],
     url: "#",
   },
   {
@@ -56,7 +56,7 @@ const PROJECTS: Project[] = [
     category: "Marketing",
     year: "2022",
     text: "A product site and performance campaigns for a fintech app. Clear message, tested ads and a steady drop in cost per signup.",
-    images: ["/images/work/kite-1.jpg", "/images/work/kite-2.jpg"],
+    images: ["/images/6.jpeg", "/images/6.jpeg"],
     url: "#",
   },
 ];
